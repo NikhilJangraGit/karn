@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold-light: #e3c78a;
+  --color-gold-base: #c5a059;
+  --color-gold-dark: #b08d4c;
+  --color-pure-black: #000000;
+  --color-off-black: #050505;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+@layer base {
+  body {
+    @apply bg-pure-black text-white font-sans antialiased overflow-x-hidden selection:bg-gold-base/30 selection:text-gold-light;
+    background-color: #000;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-normal;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Cinematic Utilities */
+.text-gradient-gold {
+  background: linear-gradient(to bottom right, #e3c78a, #c5a059, #b08d4c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold-horizontal {
+  background: linear-gradient(to right, #e3c78a, #c5a059, #b08d4c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-gold {
+  text-shadow: 0 0 40px rgba(197, 160, 89, 0.4);
+}
+
+.ambient-spotlight {
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(197, 160, 89, 0.08) 0%, rgba(0,0,0,0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cinematic-border {
+  border: 1px solid rgba(197, 160, 89, 0.2);
+}
+
+.cinematic-border-hover:hover {
+  border: 1px solid rgba(197, 160, 89, 0.6);
+  box-shadow: 0 0 20px rgba(197, 160, 89, 0.1);
+}
